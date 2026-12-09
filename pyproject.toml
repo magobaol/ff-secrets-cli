@@ -1,0 +1,19 @@
+[project]
+name = "ff-secrets-cli"
+version = "0.1.0"
+description = "Command-line client of ff-secrets"
+requires-python = ">=3.9"
+# The client itself has no dependencies: it is pure standard library.
+dependencies = []
+
+[dependency-groups]
+# Development only: never part of the installed ff-secrets command.
+dev = ["pytest"]
+
+[tool.uv]
+# Not built as a package: `make install` builds the zipapp from ff_secrets_cli/.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
