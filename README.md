@@ -56,4 +56,4 @@ From the source directory:
 ```
 make test
 ```
-This runs the whole suite with the standard library `unittest`, and exits with 0 only when every test passes. The tests never reach a real server or a real secret: each one starts its own fake server on `127.0.0.1`, and sets `HOME` and `FF_SECRETS_CONFIG` to a temporary directory. One test waits for the 5-second timeout, so the suite takes a few seconds.
+This runs the whole suite with `pytest` through [`uv`](https://docs.astral.sh/uv/), which must be installed, and exits with 0 only when every test passes. `pytest` is a development dependency, declared in the `dev` group of `pyproject.toml`: on the first run `uv` installs it in a local `.venv`. The `ff-secrets` command itself still has no dependencies. The tests never reach a real server or a real secret: each one starts its own fake server on `127.0.0.1`, and sets `HOME` and `FF_SECRETS_CONFIG` to a temporary directory. One test waits for the 5-second timeout, so the suite takes a few seconds.

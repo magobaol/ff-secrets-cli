@@ -17,6 +17,7 @@ install:
 	rm -rf "$(BUILD)"
 	@echo "installed: $(BINDIR)/ff-secrets (zipapp single file)"
 
-# test: run the whole suite (stdlib unittest, local fake servers only).
+# test: run the whole suite with pytest, a development dependency declared in
+# pyproject.toml; uv installs it in .venv on the first run. Local fake servers only.
 test:
-	python3 -m unittest discover -s tests -t . -v
+	uv run pytest -v
