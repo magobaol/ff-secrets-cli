@@ -6,7 +6,7 @@ tracker:
   issue:
     url: https://github.com/magobaol/ff-secrets-cli/issues/{key}
     create: gh issue create --title "{summary}" --body-file {file} --label "{label}" --label "st:ready"
-    transition: gh issue edit {key} --remove-label "st:ready,st:in-progress,st:in-review,st:changes-requested,st:human-review,st:ready-to-merge,st:done" --add-label "{status}" && { [ "{status}" != "st:done" ] || gh issue close {key}; }
+    transition: gh issue edit {key} --remove-label "$(echo st:ready,st:in-progress,st:in-review,st:changes-requested,st:human-review,st:ready-to-merge,st:done | tr , '\n' | grep -vx "{status}" | paste -sd, -)" --add-label "{status}" && { [ "{status}" != "st:done" ] || gh issue close {key}; }
     list:
       ready: gh issue list --state open --label "st:ready" --json number,title,labels
       started: gh issue list --state open --json number,title,labels --jq '[.[] | select(any(.labels[].name; IN("st:in-progress", "st:in-review", "st:changes-requested", "st:human-review", "st:ready-to-merge")))]'
