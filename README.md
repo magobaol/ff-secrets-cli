@@ -50,3 +50,10 @@ From the source directory:
 make install
 ```
 This builds a single-file executable with `zipapp` and places it on your `PATH` as `~/.local/bin/ff-secrets`. Being pure standard library, the whole package collapses into one self-contained `.pyz` with a `python3` shebang — no build toolchain and no virtualenv. Override the install prefix with `PREFIX` (default `~/.local`).
+
+## Tests
+From the source directory:
+```
+make test
+```
+This runs the whole suite with the standard library `unittest`, and exits with 0 only when every test passes. The tests never reach a real server or a real secret: each one starts its own fake server on `127.0.0.1`, and sets `HOME` and `FF_SECRETS_CONFIG` to a temporary directory. One test waits for the 5-second timeout, so the suite takes a few seconds.

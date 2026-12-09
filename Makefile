@@ -5,7 +5,7 @@ PREFIX ?= $(HOME)/.local
 BINDIR := $(PREFIX)/bin
 BUILD  := build
 
-.PHONY: install
+.PHONY: install test
 install:
 	rm -rf "$(BUILD)"
 	mkdir -p "$(BUILD)" "$(BINDIR)"
@@ -16,3 +16,7 @@ install:
 	chmod 0755 "$(BINDIR)/ff-secrets"
 	rm -rf "$(BUILD)"
 	@echo "installed: $(BINDIR)/ff-secrets (zipapp single file)"
+
+# test: run the whole suite (stdlib unittest, local fake servers only).
+test:
+	python3 -m unittest discover -s tests -t . -v
