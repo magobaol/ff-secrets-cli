@@ -8,7 +8,12 @@ from pathlib import Path
 from .client import RemoteResolver
 from .errors import FfSecretsError
 
-CONFIG_PATH = Path(os.environ.get("FF_SECRETS_CONFIG", "~/.config/ff-secrets/config.yaml")).expanduser()
+DEFAULT_CONFIG_PATH = "~/.config/ff-secrets/config.yaml"
+
+
+def config_path():
+    """Path of the config file, read from FF_SECRETS_CONFIG at each call."""
+    return Path(os.environ.get("FF_SECRETS_CONFIG", DEFAULT_CONFIG_PATH)).expanduser()
 
 
 def _load_flat_yaml(path):
@@ -16,7 +21,7 @@ def _load_flat_yaml(path):
     try:
         text = Path(path).read_text()
     except FileNotFoundError:
-        raise FfSecretsError(f"config not found: {path}")
+        raise FfSecretsError(f"config not found: {path} (it must set 'server-endpoint')")
     data = {}
     for line in text.splitlines():
         line = line.strip()
@@ -28,7 +33,7 @@ def _load_flat_yaml(path):
 
 
 def _settings():
-    return _load_flat_yaml(CONFIG_PATH) if CONFIG_PATH.exists() else {}
+    return _load_flat_yaml(config_path())
 
 
 def build_resolver():
